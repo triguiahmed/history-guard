@@ -1,0 +1,7 @@
+# Oldest supported versions. Tested in CI by the `floor` job.
+langchain==1.1.0
+langchain-core==1.1.0
+langgraph>=1.0.2,<1.1
+langgraph-prebuilt<1.0.6
+langchain-anthropic==1.2.0
+langchain-aws==1.1.1

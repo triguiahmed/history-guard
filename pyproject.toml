@@ -1,0 +1,72 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "history-guard"
+version = "0.1.0"
+description = "LangChain 1.x middleware that keeps agent message histories valid for Anthropic and Amazon Bedrock."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Ahmed Trigui" }]
+keywords = ["langchain", "langgraph", "anthropic", "bedrock", "agents", "middleware", "tool-use"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+]
+dependencies = [
+  # 1.1 added ModelRequest.system_message; the floor is tested in CI.
+  "langchain>=1.1,<2",
+  "langchain-core>=1.1,<2",
+]
+
+[project.urls]
+Repository = "https://github.com/triguiahmed/history-guard"
+Issues = "https://github.com/triguiahmed/history-guard/issues"
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  "pytest-asyncio>=0.24",
+  "hypothesis>=6.100",
+  "langgraph>=1.0",
+  "langchain-anthropic>=1.0",
+  "langchain-aws>=1.0",
+  "mypy>=1.11",
+  "ruff>=0.6",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/history_guard"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = ["ignore::DeprecationWarning:langchain_aws.*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PT", "C4", "PIE", "RET"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+packages = ["history_guard"]
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["langchain_aws.*", "langchain_anthropic.*"]
+ignore_missing_imports = true
